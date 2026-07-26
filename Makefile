@@ -3,9 +3,14 @@
 # Build the site and then remove all subdirectories (i.e., all normal pages).
 # We currently *only* produce an index.html with all the content; the actual
 # pages are unnecessary.
+#
+# ZOLA_CONFIG, if set, is passed to zola as --config — the main site's own
+# Makefile builds this with ZOLA_CONFIG=config.nested.toml to get its navbar
+# nested in; standalone builds (this file's default target, `make site` with
+# no arguments) leave it unset and use plain config.toml, with no navbar.
 site:
 	rm -rf public
-	zola build
+	zola $(if $(ZOLA_CONFIG),--config $(ZOLA_CONFIG)) build
 	rm -r $(shell echo public/*/)
 	rm public/sitemap.xml
 

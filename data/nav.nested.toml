@@ -1,0 +1,21 @@
+# Primary navigation, shared with the style guide (which includes this same
+# file via its own submodule copy) so both sites show one consistent menu.
+# Flat — no submenus. An entry may still have a `children` list (rendered as
+# a dropdown) if one's ever needed again, but nothing here uses it.
+#
+# A url starting with "http" is treated as an external link (opens in a new
+# tab). Internal urls are root-relative paths on the *main* site
+# (https://www.cl.cam.ac.uk/~tmj32) — each template prepends its own
+# `site_root` variable, so this file never needs to change between projects.
+
+[[nav]]
+title = "Research"
+url = "/research/"
+
+[[nav]]
+title = "Group"
+url = "/research/group/"
+
+[[nav]]
+title = "Publications"
+url = "/papers/"

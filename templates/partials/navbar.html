@@ -1,0 +1,44 @@
+{#- Shared navbar, included by both this theme's base.html and (via a copy
+    kept in sync by scripts/sync-styleguide.sh) the style guide's own
+    template. Relies on two variables set by the including template:
+    - site_root: prefix for internal links ("" is not valid; use config.base_url
+      on the main site, or a hardcoded absolute URL on satellite sites).
+    - brand_href: href for the site name in the top-left corner.
+    Loads its own nav data so nothing else needs to be passed in, from
+    data/nav.toml by default or from `nav_path` if the including template
+    set one (styleguide's nested build uses this to read a different file —
+    see styleguide/templates/index.html). A nav file with no [[nav]] entries
+    at all is fine (TOML omits the key entirely rather than giving an empty
+    array, hence the `default`). -#}
+{% set nav = load_data(path=nav_path | default(value="data/nav.toml")) %}
+<nav class="navbar navbar-expand-lg sticky-top bg-white bg-opacity-75 border-bottom">
+  <div class="container">
+    <a class="navbar-brand" href="{{ brand_href }}">{{ config.extra.site_name }}</a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle-input">
+    <label for="nav-toggle" class="navbar-toggler" aria-label="Toggle menu"><span class="navbar-toggler-icon"></span></label>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        {% for item in nav.nav | default(value=[]) %}
+        <li class="nav-item{% if item.children %} dropdown{% endif %}">
+          {% if item.url is starting_with("http") %}
+          <a class="nav-link" href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a>
+          {% elif item.url %}
+          <a class="nav-link{% if item.children %} dropdown-toggle{% endif %}{% if current_path and current_path == item.url %} active{% endif %}" href="{{ site_root }}{{ item.url }}"{% if current_path and current_path == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+          {% else %}
+          <span class="nav-link dropdown-toggle">{{ item.title }}</span>
+          {% endif %}
+          {% if item.children %}
+          <ul class="dropdown-menu">
+            {% for child in item.children %}
+            <li><a class="dropdown-item" href="{{ site_root }}{{ child.url }}">{{ child.title }}</a></li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</nav>

@@ -1,0 +1,12 @@
+# Used only when this site is built as part of the main site when it
+# switches on the main site's navbar. Standalone builds (`make site`/`make
+# serve`/`make deploy` without that flag) use config.toml and get no navbar
+# at all. Keep in sync with config.toml except for the one added flag below.
+base_url = "https://www.cl.cam.ac.uk/~tmj32/styleguide"
+compile_sass = false
+build_search_index = false
+
+[extra]
+title = "Style Guide"
+site_name = "Timothy M. Jones"
+nested_in_main_site = true
