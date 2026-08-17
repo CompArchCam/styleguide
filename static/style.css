@@ -181,6 +181,16 @@ h2 {
   padding-top: 1.5rem;
   margin-top: 2.5rem;
 }
+/* The style guide's entry titles are h2s paired with a badge in a flex row,
+   already separated from the previous entry by .style-entry's own
+   border-top + py-4 — the rule above duplicates that as a second line/gap
+   stacked right above it. .style-entry only exists in the style guide, so
+   this is harmless here and undoes the clash there once synced over. */
+.style-entry h2 {
+  border-top: none;
+  padding-top: 0;
+  margin-top: 0;
+}
 .service-chips {
   display: flex;
   flex-wrap: wrap;
