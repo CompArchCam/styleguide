@@ -22,7 +22,7 @@
       <ul class="navbar-nav ms-auto">
         {% for item in nav.nav | default(value=[]) %}
         <li class="nav-item{% if item.children %} dropdown{% endif %}">
-          {% if item.url is starting_with("http") %}
+          {% if item.url is starting_with(pat="http") %}
           <a class="nav-link" href="{{ item.url }}" target="_blank" rel="noopener">{{ item.title }}</a>
           {% elif item.url %}
           <a class="nav-link{% if item.children %} dropdown-toggle{% endif %}{% if current_path and current_path == item.url %} active{% endif %}" href="{{ site_root }}{{ item.url }}"{% if current_path and current_path == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
